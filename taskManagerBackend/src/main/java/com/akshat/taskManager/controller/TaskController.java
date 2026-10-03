@@ -1,6 +1,5 @@
 package com.akshat.taskManager.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,9 +21,11 @@ import java.util.List;
 @RestController
 public class TaskController {
 
+     private final TaskService service;
 
-    @Autowired
-    TaskService service;
+     public TaskController(TaskService service){
+          this.service = service;
+     }
 
    @GetMapping("/")
    public ResponseEntity<List<Task>> getAllTask(){

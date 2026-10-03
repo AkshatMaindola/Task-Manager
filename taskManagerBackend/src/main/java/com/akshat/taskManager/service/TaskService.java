@@ -3,7 +3,6 @@ package com.akshat.taskManager.service;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -15,8 +14,11 @@ import com.akshat.taskManager.modules.*;
 
 @Service
 public class TaskService {
-    @Autowired
-    TaskRepo repo;
+    private final TaskRepo repo;
+
+    public TaskService(TaskRepo repo) {
+        this.repo = repo;
+    }
 
 
     public List<Task> getAllTask(){
