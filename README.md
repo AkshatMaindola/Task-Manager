@@ -1,24 +1,32 @@
-Task Management Web App
+# Task Manager
 
-A simple Task Management Web Application built using Spring Boot. This project allows users to perform basic CRUD (Create, Read, Update, Delete) operations on tasks.
+A React task tracker with a Spring Boot REST API and MySQL. It supports creating, listing, editing, completing, and deleting tasks. Tasks can have due dates, and the backend records when they’re created, updated, or completed.
 
-Features
-Create new tasks
-View all tasks
-Update existing tasks
-Delete tasks
-REST API based architecture
+## Run the backend
 
-Technologies Used
-Java
-Spring Boot
-Spring Data JPA
-MySQL
-Maven
-Purpose
+Prerequisites: JDK 21 and a running MySQL server. Create a local `task` schema and use an account with access to it.
 
-This project was created to practice Spring Boot development and understand how CRUD operations work with a database.
+```sql
+CREATE DATABASE IF NOT EXISTS task;
+```
 
-Author
+From the repository root, run this in PowerShell, replacing the placeholders with your local MySQL credentials:
 
-Akshat Maindola
+```powershell
+cd taskManagerBackend
+$env:SPRING_DATASOURCE_URL = 'jdbc:mysql://127.0.0.1:3306/task'
+$env:SPRING_DATASOURCE_USERNAME = '<mysql-user>'
+$env:SPRING_DATASOURCE_PASSWORD = '<mysql-password>'
+$env:SERVER_ADDRESS = '127.0.0.1'
+.\mvnw.cmd spring-boot:run
+```
+
+On macOS or Linux, export the same environment variables and run `./mvnw spring-boot:run`. The default schema setting is `update`, so the tables are not dropped at shutdown. Use a dedicated development database.
+
+In a second terminal, list the tasks:
+
+```powershell
+curl.exe -i http://127.0.0.1:8080/
+```
+
+A fresh database returns `200 OK` with `[]`.
