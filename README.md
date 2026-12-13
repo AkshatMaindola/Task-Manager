@@ -1,32 +1,22 @@
 # Task Manager
 
-A React task tracker with a Spring Boot REST API and MySQL. It supports creating, listing, editing, completing, and deleting tasks. Tasks can have due dates, and the backend records when they’re created, updated, or completed.
+A React task tracker with a Spring Boot REST API and PostgreSQL. It supports creating, listing, editing, completing, and deleting tasks. Tasks can have due dates, and the backend records when they’re created, updated, or completed.
 
-## Run the backend
+## Run the app
 
-Prerequisites: JDK 21 and a running MySQL server. Create a local `task` schema and use an account with access to it.
+Prerequisites: Node.js, JDK 21, and a running PostgreSQL server with a `taskManager` database. The backend defaults to `localhost:5432`, username `postgres`, and password `root`; override these with the `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` environment variables if needed.
 
-```sql
-CREATE DATABASE IF NOT EXISTS task;
-```
-
-From the repository root, run this in PowerShell, replacing the placeholders with your local MySQL credentials:
+From the repository root, install the dependencies once:
 
 ```powershell
-cd taskManagerBackend
-$env:SPRING_DATASOURCE_URL = 'jdbc:mysql://127.0.0.1:3306/task'
-$env:SPRING_DATASOURCE_USERNAME = '<mysql-user>'
-$env:SPRING_DATASOURCE_PASSWORD = '<mysql-password>'
-$env:SERVER_ADDRESS = '127.0.0.1'
-.\mvnw.cmd spring-boot:run
+npm install
+npm install --prefix frontend
 ```
 
-On macOS or Linux, export the same environment variables and run `./mvnw spring-boot:run`. The default schema setting is `update`, so the tables are not dropped at shutdown. Use a dedicated development database.
-
-In a second terminal, list the tasks:
+Then start both the Spring Boot backend and Vite frontend with one command:
 
 ```powershell
-curl.exe -i http://127.0.0.1:8080/
+npm run dev
 ```
 
-A fresh database returns `200 OK` with `[]`.
+The frontend is available at `http://localhost:5173` and the backend at `http://localhost:8080`. Press `Ctrl+C` to stop both.
