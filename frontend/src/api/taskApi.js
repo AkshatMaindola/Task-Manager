@@ -7,7 +7,7 @@ let cachedApiBaseUrl = null;
 async function getActiveBaseUrl() {
   if (cachedApiBaseUrl) return cachedApiBaseUrl;
 
-  const ports = ['8080', '8081'];
+  const ports = ["8080", "8081"];
   for (const port of ports) {
     try {
       const url = `http://localhost:${port}`;
@@ -15,11 +15,11 @@ async function getActiveBaseUrl() {
       const timeoutId = setTimeout(() => controller.abort(), 800);
       const res = await fetch(`${url}/`, { signal: controller.signal });
       clearTimeout(timeoutId);
-      
+
       // The backend returns a JSON array on / representing tasks.
       // EDB returns HTML "Server is up and running."
-      const contentType = res.headers.get('content-type') || '';
-      if (contentType.includes('application/json')) {
+      const contentType = res.headers.get("content-type") || "";
+      if (contentType.includes("application/json")) {
         cachedApiBaseUrl = url;
         console.log(`Connected to active backend on: ${url}`);
         return url;
@@ -30,7 +30,7 @@ async function getActiveBaseUrl() {
   }
 
   // Fallback to 8080 if detection fails (which will show standard connection error page)
-  return 'http://localhost:8080';
+  return "https://task-manager-kko4.onrender.com";
 }
 
 /**
@@ -42,16 +42,16 @@ export function formatDateToBackend(dateObj) {
   const date = new Date(dateObj);
   if (isNaN(date.getTime())) return null;
 
-  const day = String(date.getDate()).padStart(2, '0');
-  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
   const year = date.getFullYear();
 
   let hours = date.getHours();
-  const minutes = String(date.getMinutes()).padStart(2, '0');
-  const ampm = hours >= 12 ? 'pm' : 'am';
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const ampm = hours >= 12 ? "pm" : "am";
   hours = hours % 12;
   hours = hours ? hours : 12; // the hour '0' should be '12'
-  const hoursStr = String(hours).padStart(2, '0');
+  const hoursStr = String(hours).padStart(2, "0");
 
   return `${day}-${month}-${year} ${hoursStr}:${minutes} ${ampm}`;
 }
@@ -61,13 +61,15 @@ export function formatDateToBackend(dateObj) {
  */
 export function parseBackendDate(dateStr) {
   if (!dateStr) return null;
-  const match = dateStr.match(/^(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2})\s+(am|pm)$/i);
+  const match = dateStr.match(
+    /^(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2})\s+(am|pm)$/i,
+  );
   if (!match) return new Date(dateStr); // Fallback
 
   const [_, day, month, year, hours, minutes, ampm] = match;
   let hr = parseInt(hours, 10);
-  if (ampm.toLowerCase() === 'pm' && hr < 12) hr += 12;
-  if (ampm.toLowerCase() === 'am' && hr === 12) hr = 0;
+  if (ampm.toLowerCase() === "pm" && hr < 12) hr += 12;
+  if (ampm.toLowerCase() === "am" && hr === 12) hr = 0;
 
   return new Date(year, month - 1, day, hr, minutes);
 }
@@ -87,9 +89,11 @@ export function isOverdue(dueAtStr) {
  */
 export function backendDateToIso(dateStr) {
   const date = parseBackendDate(dateStr);
-  if (!date) return '';
+  if (!date) return "";
   const tzoffset = date.getTimezoneOffset() * 60000; // offset in milliseconds
-  const localISOTime = (new Date(date.getTime() - tzoffset)).toISOString().slice(0, 16);
+  const localISOTime = new Date(date.getTime() - tzoffset)
+    .toISOString()
+    .slice(0, 16);
   return localISOTime;
 }
 
@@ -118,9 +122,9 @@ export const taskApi = {
     const baseUrl = await getActiveBaseUrl();
     try {
       const response = await fetch(`${baseUrl}/`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(taskData),
       });
@@ -142,9 +146,9 @@ export const taskApi = {
     const baseUrl = await getActiveBaseUrl();
     try {
       const response = await fetch(`${baseUrl}/${id}`, {
-        method: 'PUT',
+        method: "PUT",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(taskData),
       });
@@ -166,7 +170,7 @@ export const taskApi = {
     const baseUrl = await getActiveBaseUrl();
     try {
       const response = await fetch(`${baseUrl}/${id}/status`, {
-        method: 'PUT',
+        method: "PUT",
       });
 
       if (!response.ok) {
@@ -186,7 +190,7 @@ export const taskApi = {
     const baseUrl = await getActiveBaseUrl();
     try {
       const response = await fetch(`${baseUrl}/${id}`, {
-        method: 'DELETE',
+        method: "DELETE",
       });
 
       if (!response.ok) {
@@ -206,7 +210,7 @@ export const taskApi = {
     const baseUrl = await getActiveBaseUrl();
     try {
       const response = await fetch(`${baseUrl}/`, {
-        method: 'DELETE',
+        method: "DELETE",
       });
 
       if (!response.ok) {
@@ -217,5 +221,5 @@ export const taskApi = {
       cachedApiBaseUrl = null;
       throw err;
     }
-  }
+  },
 };
